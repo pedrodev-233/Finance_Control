@@ -1,0 +1,225 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b0a">
+    <meta name="description" content="Controle suas finanças com clareza. Acompanhe entradas, despesas e objetivos em um só lugar com o Finance Control.">
+    <title>Finance Control — Seu dinheiro, sob controle</title>
+    <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+    <script src="{% static 'js/landing.js' %}" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navigation container" aria-label="Navegação principal">
+            <a class="brand" href="#inicio" aria-label="Finance Control, início">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M5 22.5 12.1 15l4.8 4.7L27 8.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20.5 8.5H27v6.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span>finance<span class="brand-light">control</span></span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-menu">
+                <span></span><span></span>
+            </button>
+
+            <div class="nav-links" id="primary-menu">
+                <a href="#recursos">Recursos</a>
+                <a href="#como-funciona">Como funciona</a>
+                <a href="#seguranca">Segurança</a>
+                <a class="nav-cta" href="#comecar">Começar agora <span aria-hidden="true">↗</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero section-space" id="inicio">
+            <div class="hero-grid container">
+                <div class="hero-copy reveal">
+                    <div class="eyebrow"><span class="status-dot"></span> MAIS CLAREZA. MAIS POSSIBILIDADES.</div>
+                    <h1>Seu dinheiro.<br>Suas regras.<br><span class="text-gradient">Seu futuro.</span></h1>
+                    <p class="hero-description">Assuma o controle das suas finanças com uma visão simples, inteligente e feita para você chegar mais longe.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#comecar">Organizar minhas finanças <span aria-hidden="true">↗</span></a>
+                        <a class="text-link" href="#recursos"><span class="play-icon" aria-hidden="true">↓</span> Descubra como funciona</a>
+                    </div>
+                    <div class="trust-note">
+                        <div class="avatar-stack" aria-hidden="true">
+                            <span>A</span><span>M</span><span>J</span>
+                        </div>
+                        <p><strong>Mais tranquilidade no dia a dia.</strong><br>Comece a cuidar melhor do seu dinheiro.</p>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal" aria-label="Prévia do painel de controle financeiro">
+                    <div class="visual-glow"></div>
+                    <div class="dashboard-card">
+                        <div class="dashboard-top">
+                            <div>
+                                <span class="dashboard-label">VISÃO GERAL</span>
+                                <h2>Seu painel</h2>
+                            </div>
+                            <button class="icon-button" type="button" aria-label="Mais opções">···</button>
+                        </div>
+                        <div class="balance-card">
+                            <span class="muted-label">Saldo total</span>
+                            <div class="balance-row">
+                                <strong>R$ 12.840<span>,50</span></strong>
+                                <span class="balance-icon" aria-hidden="true">↗</span>
+                            </div>
+                            <div class="balance-change"><span>↗ 12,8%</span> <span class="change-muted">este mês</span></div>
+                            <div class="chart-wrap" aria-hidden="true">
+                                <div class="chart-gridline"></div>
+                                <svg class="chart" viewBox="0 0 440 118" preserveAspectRatio="none">
+                                    <defs>
+                                        <linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1">
+                                            <stop offset="0%" stop-color="#a3ff6b" stop-opacity=".24"/>
+                                            <stop offset="100%" stop-color="#a3ff6b" stop-opacity="0"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path class="chart-area" d="M0 94 C23 84 26 70 52 76 S88 95 111 68 S151 66 172 57 S205 79 230 51 S265 40 286 50 S323 48 344 27 S379 46 401 20 S427 22 440 8 V118 H0Z" fill="url(#chartFill)"/>
+                                    <path class="chart-line" d="M0 94 C23 84 26 70 52 76 S88 95 111 68 S151 66 172 57 S205 79 230 51 S265 40 286 50 S323 48 344 27 S379 46 401 20 S427 22 440 8" fill="none" stroke="#a3ff6b" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                                    <circle cx="440" cy="8" r="4" fill="#a3ff6b"/>
+                                </svg>
+                            </div>
+                            <div class="chart-months"><span>JAN</span><span>FEV</span><span>MAR</span><span>ABR</span><span>MAI</span><span>JUN</span></div>
+                        </div>
+                        <div class="dashboard-bottom">
+                            <div class="mini-stat">
+                                <span class="stat-icon income-icon" aria-hidden="true">↙</span>
+                                <div><span class="muted-label">Entradas</span><strong>R$ 8.250,00</strong></div>
+                                <span class="stat-trend">+8%</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="stat-icon expense-icon" aria-hidden="true">↗</span>
+                                <div><span class="muted-label">Despesas</span><strong>R$ 3.180,40</strong></div>
+                                <span class="stat-trend trend-neutral">-3%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-tag"><span class="floating-tag-icon">✓</span><span><strong>Tudo em dia</strong><small>Seu mês está organizado</small></span></div>
+                    <div class="visual-caption"><span class="caption-dot"></span> SEU DINHEIRO, EM PERSPECTIVA</div>
+                </div>
+            </div>
+            <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+            <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+        </section>
+
+        <section class="proof-strip" aria-label="Benefícios">
+            <div class="container proof-items">
+                <span><span class="proof-check">✓</span> Visão financeira em um só lugar</span>
+                <span><span class="proof-check">✓</span> Decisões com mais confiança</span>
+                <span><span class="proof-check">✓</span> Seus objetivos mais perto</span>
+            </div>
+        </section>
+
+        <section class="features section-space" id="recursos">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="eyebrow">MENOS COMPLICAÇÃO, MAIS CONTROLE</span>
+                    <h2>Uma vida financeira<br><span class="text-gradient">mais leve começa aqui.</span></h2>
+                    <p>As ferramentas certas para você entender seu dinheiro e fazer ele trabalhar a seu favor.</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature-card reveal">
+                        <span class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h17M7 15l4-4 3 2 6-7m-4 0h4v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="feature-number">01 / VISUALIZE</span>
+                        <h3>Veja o todo, sem perder os detalhes.</h3>
+                        <p>Saiba quanto entra, quanto sai e o que sobra. Uma visão clara para decisões melhores.</p>
+                        <a href="#como-funciona" class="feature-link" aria-label="Saiba mais sobre visualizar suas finanças">Saiba mais <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="feature-card reveal">
+                        <span class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18m5-13.5c0-1.4-1.6-2.5-5-2.5s-5 1.1-5 2.5S8.6 10 12 10s5 1.1 5 2.5-1.6 2.5-5 2.5-5-1.1-5-2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                        </span>
+                        <span class="feature-number">02 / ORGANIZE</span>
+                        <h3>Entenda para onde vai cada real.</h3>
+                        <p>Acompanhe suas despesas e identifique oportunidades para economizar sem abrir mão do que importa.</p>
+                        <a href="#como-funciona" class="feature-link" aria-label="Saiba mais sobre organizar suas despesas">Saiba mais <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="feature-card reveal">
+                        <span class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M4 17.5 9.5 12l3.5 3.5L20 8.5M15 8.5h5v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="feature-number">03 / EVOLUA</span>
+                        <h3>Transforme planos em conquistas.</h3>
+                        <p>Defina seus objetivos, acompanhe seu progresso e celebre cada passo na direção certa.</p>
+                        <a href="#como-funciona" class="feature-link" aria-label="Saiba mais sobre acompanhar seus objetivos">Saiba mais <span aria-hidden="true">↗</span></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works section-space" id="como-funciona">
+            <div class="container how-grid">
+                <div class="how-copy reveal">
+                    <span class="eyebrow">SIMPLES DESDE O PRIMEIRO DIA</span>
+                    <h2>Seu próximo passo<br>começa com <span class="text-gradient">clareza.</span></h2>
+                    <p>Sem planilhas complicadas, sem perder tempo. Organize sua rotina financeira do seu jeito.</p>
+                    <a class="button button-secondary" href="#comecar">Quero ter mais controle <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="steps reveal">
+                    <div class="step">
+                        <span class="step-number">01</span>
+                        <div><h3>Conheça sua realidade</h3><p>Tenha uma visão clara das suas entradas e despesas.</p></div>
+                        <span class="step-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">02</span>
+                        <div><h3>Organize suas prioridades</h3><p>Encontre o equilíbrio que faz sentido para sua vida.</p></div>
+                        <span class="step-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">03</span>
+                        <div><h3>Avance no seu ritmo</h3><p>Acompanhe seu progresso e siga em direção aos seus planos.</p></div>
+                        <span class="step-arrow" aria-hidden="true">↗</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="security section-space" id="seguranca">
+            <div class="container security-card reveal">
+                <div class="security-emblem" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none"><path d="M24 5 40 11v11c0 10.1-6.8 17.1-16 21-9.2-3.9-16-10.9-16-21V11l16-6Z" stroke="currentColor" stroke-width="1.6"/><path d="m17 24 5 5 10-11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div>
+                    <span class="eyebrow">TRANQUILIDADE EM PRIMEIRO LUGAR</span>
+                    <h2>Suas finanças merecem<br><span class="text-gradient">cuidado e confiança.</span></h2>
+                    <p>Uma experiência pensada para você acompanhar suas informações com clareza e cuidar do que é importante.</p>
+                </div>
+                <span class="security-badge"><span class="status-dot"></span> PRIVACIDADE IMPORTA</span>
+            </div>
+        </section>
+
+        <section class="final-cta section-space" id="comecar">
+            <div class="container final-cta-inner reveal">
+                <span class="eyebrow">O MELHOR MOMENTO É AGORA</span>
+                <h2>Seu futuro financeiro<br>começa com <span class="text-gradient">uma escolha.</span></h2>
+                <p>Dê o primeiro passo para uma relação mais leve com o seu dinheiro.</p>
+                <a class="button button-primary" href="#inicio">Começar minha jornada <span aria-hidden="true">↗</span></a>
+                <span class="cta-decoration" aria-hidden="true">FC</span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="brand" href="#inicio" aria-label="Finance Control, voltar ao início">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none"><path d="M5 22.5 12.1 15l4.8 4.7L27 8.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 8.5H27v6.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span>finance<span class="brand-light">control</span></span>
+            </a>
+            <span class="footer-copy">© <span id="current-year">2026</span> Finance Control. Mais clareza para seguir em frente.</span>
+            <a class="back-to-top" href="#inicio">Voltar ao topo ↑</a>
+        </div>
+    </footer>
+</body>
+</html>
