@@ -1,18 +1,13 @@
 # Finance_Control
+- Uma plataforma de gestão financeira pessoal, investimentos e moedas internacionais.
 
-**Uma plataforma de gestão financeira pessoal, investimentos e moedas internacionais.**
+- O Finance_Control é um sistema de gerenciamento financeiro multiusuário desenvolvido para permitir que diferentes usuários controlem suas finanças, acompanhem seus investimentos, gerenciem suas economias e visualizem cotações de moedas internacionais em um único ambiente.
 
-O Finance_Control é um sistema de gerenciamento financeiro multiusuário desenvolvido para permitir que diferentes usuários controlem suas finanças, acompanhem seus investimentos, gerenciem suas economias e visualizem cotações de moedas internacionais em um único ambiente.
+- O projeto tem como objetivo oferecer uma experiência intuitiva, organizada e segura para o acompanhamento da vida financeira.
 
-O projeto tem como objetivo oferecer uma experiência intuitiva, organizada e segura para o acompanhamento da vida financeira.
 
----
-
-## Objetivo do projeto
-
-Desenvolver uma aplicação que centralize ferramentas de gestão financeira pessoal, proporcionando aos usuários maior controle sobre suas economias, investimentos e patrimônio.
-
-## Funcionalidades
+# Objetivo do projeto
+- Desenvolver uma aplicação que centralize ferramentas de gestão financeira pessoal, proporcionando aos usuários maior controle sobre suas economias, investimentos e patrimônio.
 
 ### Gerenciamento de usuários
 - Sistema de cadastro e autenticação.
@@ -25,9 +20,3 @@ Desenvolver uma aplicação que centralize ferramentas de gestão financeira pes
 - Acompanhamento do patrimônio.
 - Organização de informações financeiras.
 - Visualização de dados por meio de dashboards.
-
-### Investimentos
-- Gerenciamento de investimentos.
-- Acompanhamento da evolução patrimonial.
-- Registro de aportes.
-- Visualização de informações sobre os investimentos.
