@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 def index(request):
@@ -21,5 +22,9 @@ def authentication(request):
 
     return render(request, 'core/authentication.html')
 
+def register(request):
+    return render(request, 'core/register.html')
+
+@login_required
 def dashboard(request):
     return render(request, 'core/dashboard.html')

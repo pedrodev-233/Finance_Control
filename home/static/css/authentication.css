@@ -159,6 +159,23 @@
     text-align: center;
 }
 
+.account-switch {
+    margin: 16px 0 0;
+    color: #9aa69c;
+    font-size: 11px;
+    text-align: center;
+}
+
+.account-link {
+    color: var(--green);
+    font-weight: 600;
+}
+
+.account-link:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+}
+
 .authentication-footer {
     padding: 18px 24px;
     color: #748077;

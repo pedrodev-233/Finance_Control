@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b0a">
+    <meta name="description" content="Crie sua conta Finance Control.">
+    <title>Criar conta — Finance Control</title>
+    <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+    <link rel="stylesheet" href="{% static 'css/authentication.css' %}">
+</head>
+<body class="authentication-page">
+    <header class="authentication-header">
+        <a class="brand" href="{% url 'index' %}" aria-label="Finance Control, início">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                    <path d="M5 22.5 12.1 15l4.8 4.7L27 8.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20.5 8.5H27v6.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span>finance<span class="brand-light">control</span></span>
+        </a>
+        <a class="back-link" href="{% url 'index' %}"><span aria-hidden="true">←</span> Voltar ao início</a>
+    </header>
+
+    <main class="authentication-main">
+        <div class="authentication-glow" aria-hidden="true"></div>
+        <section class="login-card" aria-labelledby="register-title">
+            <span class="eyebrow"><span class="status-dot"></span> SEU PRÓXIMO PASSO COMEÇA AQUI</span>
+            <h1 id="register-title">Crie sua<br><span class="text-gradient">conta.</span></h1>
+            <p class="login-description">Cadastre-se para começar a cuidar melhor da sua vida financeira.</p>
+
+            <form class="login-form" method="post">
+                {% csrf_token %}
+                <div class="form-field">
+                    <label for="username">Nome de usuário</label>
+                    <input id="username" name="username" type="text" autocomplete="username" placeholder="Escolha um nome de usuário" required autofocus>
+                </div>
+                <div class="form-field">
+                    <label for="email">Gmail</label>
+                    <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@gmail.com" required>
+                </div>
+                <div class="form-field">
+                    <label for="password">Senha</label>
+                    <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Crie uma senha" required>
+                </div>
+                <button class="login-submit" type="submit">Criar minha conta <span aria-hidden="true">↗</span></button>
+            </form>
+
+            <p class="login-note">Já tem uma conta? <a class="account-link" href="{% url 'authentication' %}">Entrar</a></p>
+        </section>
+    </main>
+
+    <footer class="authentication-footer">
+        <span>© 2026 Finance Control. Mais clareza para seguir em frente.</span>
+    </footer>
+</body>
+</html>

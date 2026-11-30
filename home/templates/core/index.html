@@ -29,9 +29,8 @@
 
             <div class="nav-links" id="primary-menu">
                 <a href="#recursos">Recursos</a>
-                <a href="#como-funciona">Como funciona</a>
-                <a href="#seguranca">Segurança</a>
-                <a class="nav-cta" href="{% url 'authentication' %}">Entrar <span aria-hidden="true">↗</span></a>
+                <a href="{% url 'authentication' %}">Entrar</a>
+                <a class="nav-cta" href="{% url 'register' %}">Criar conta <span aria-hidden="true">↗</span></a>
             </div>
         </nav>
     </header>
@@ -44,7 +43,7 @@
                     <h1>Seu dinheiro.<br>Suas regras.<br><span class="text-gradient">Seu futuro.</span></h1>
                     <p class="hero-description">Assuma o controle das suas finanças com uma visão simples, inteligente e feita para você chegar mais longe.</p>
                     <div class="hero-actions">
-                        <a class="button button-primary" href="{% url 'authentication' %}">Organizar minhas finanças <span aria-hidden="true">↗</span></a>
+                        <a class="button button-primary" href="{% url 'register' %}">Criar minha conta <span aria-hidden="true">↗</span></a>
                         <a class="text-link" href="#recursos"><span class="play-icon" aria-hidden="true">↓</span> Descubra como funciona</a>
                     </div>
                     <div class="trust-note">
@@ -203,7 +202,7 @@
                 <span class="eyebrow">O MELHOR MOMENTO É AGORA</span>
                 <h2>Seu futuro financeiro<br>começa com <span class="text-gradient">uma escolha.</span></h2>
                 <p>Dê o primeiro passo para uma relação mais leve com o seu dinheiro.</p>
-                <a class="button button-primary" href="{% url 'authentication' %}">Começar minha jornada <span aria-hidden="true">↗</span></a>
+                <a class="button button-primary" href="{% url 'register' %}">Começar minha jornada <span aria-hidden="true">↗</span></a>
                 <span class="cta-decoration" aria-hidden="true">FC</span>
             </div>
         </section>

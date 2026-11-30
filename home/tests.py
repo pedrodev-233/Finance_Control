@@ -10,6 +10,12 @@ class AuthenticationViewTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'core/authentication.html')
 
+    def test_get_displays_registration_page(self):
+        response = self.client.get(reverse('register'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'core/register.html')
+
     def test_invalid_credentials_display_authentication_page(self):
         response = self.client.post(
             reverse('authentication'),
