@@ -1,6 +1,7 @@
 db.sqlite3
 __pycache__/
 *.pyc
-..env
+.env
+error.log
 home/migrations/__pycache__
-home/__pycache_
+home/__pycache__
