@@ -16,6 +16,19 @@ class AuthenticationViewTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'core/register.html')
 
+    def test_valid_registration_creates_user_and_redirects_to_dashboard(self):
+        response = self.client.post(
+            reverse('register'),
+            {
+                'username': 'novo-usuario',
+                'password': 'senha-valida',
+                'email': 'novo@example.com',
+            },
+        )
+
+        self.assertTrue(User.objects.filter(username='novo-usuario').exists())
+        self.assertRedirects(response, reverse('dashboard'))
+
     def test_invalid_credentials_display_authentication_page(self):
         response = self.client.post(
             reverse('authentication'),

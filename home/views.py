@@ -24,20 +24,15 @@ def authentication(request):
     return render(request, 'core/authentication.html')
 
 def register(request):
-    name = ''
-    password = ''
-    email = ''
-
     if request.method == 'POST':
-            name = request.POST.get('username')
-            password = request.POST.get('password')
-            email = request.POST.get('email')
+        name = request.POST.get('username')
+        password = request.POST.get('password')
+        email = request.POST.get('email')
+        new_user = User.objects.create_user(username=name, password=password, email=email)
 
-    new_user = User.objects.create_user(username=name, password=password, email=email)
-
-    if new_user is not None:
-        login(request, new_user)
-        return redirect('dashboard')
+        if new_user is not None:
+            login(request, new_user)
+            return redirect('dashboard')
 
     return render(request, 'core/register.html')
 
