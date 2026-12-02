@@ -3,8 +3,10 @@ from .views import (
     add_financial_goal,
     authentication,
     dashboard,
+    delete_user,
     index,
     register,
+    superuser_dashboard,
     update_savings,
 )
 
@@ -13,6 +15,8 @@ urlpatterns = [
     path('authentication/', authentication, name='authentication'),
     path('register/', register, name='register'),
     path('dashboard/', dashboard, name='dashboard'),
+    path('superuser/', superuser_dashboard, name='superuser_dashboard'),
+    path('superuser/users/delete/', delete_user, name='delete_user'),
     path('dashboard/savings/', update_savings, name='update_savings'),
     path('dashboard/goals/', add_financial_goal, name='add_financial_goal'),
 ]

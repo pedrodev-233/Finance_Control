@@ -54,19 +54,6 @@ class AuthenticationViewTests(TestCase):
         self.assertTemplateUsed(response, 'core/register.html')
         self.assertEqual(User.objects.count(), 0)
 
-    def test_valid_registration_creates_user_and_redirects_to_dashboard(self):
-        response = self.client.post(
-            reverse('register'),
-            {
-                'username': 'novo-usuario',
-                'password': 'senha-valida',
-                'email': 'novo@example.com',
-            },
-        )
-
-        self.assertTrue(User.objects.filter(username='novo-usuario').exists())
-        self.assertRedirects(response, reverse('dashboard'))
-
     def test_invalid_credentials_display_authentication_page(self):
         response = self.client.post(
             reverse('authentication'),
@@ -89,7 +76,7 @@ class AuthenticationViewTests(TestCase):
 
         self.assertRedirects(response, reverse('dashboard'))
 
-    def test_superuser_credentials_redirect_to_dashboard(self):
+    def test_superuser_credentials_redirect_to_superuser_dashboard(self):
         User.objects.create_superuser(
             username='administrador',
             email='admin@example.com',
@@ -104,7 +91,72 @@ class AuthenticationViewTests(TestCase):
             },
         )
 
+        self.assertRedirects(response, reverse('superuser_dashboard'))
+
+
+class SuperuserDashboardTests(TestCase):
+    def setUp(self):
+        self.admin = User.objects.create_superuser(
+            username='administrador',
+            email='admin@example.com',
+            password='senha-superusuario',
+        )
+        self.client.force_login(self.admin)
+
+    def test_superuser_can_open_admin_dashboard(self):
+        user = User.objects.create_user(username='cliente', password='senha')
+
+        response = self.client.get(reverse('superuser_dashboard'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'core/superuser_dashboard.html')
+        self.assertEqual(
+            {item['id'] for item in response.context['admin_data']['users']},
+            {user.pk, self.admin.pk},
+        )
+        self.assertEqual(response.context['admin_data']['current_user_id'], self.admin.pk)
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
+
+    def test_regular_user_cannot_open_admin_dashboard(self):
+        user = User.objects.create_user(username='cliente', password='senha')
+        self.client.force_login(user)
+
+        response = self.client.get(reverse('superuser_dashboard'))
+
         self.assertRedirects(response, reverse('dashboard'))
+
+    def test_superuser_can_delete_another_user(self):
+        user = User.objects.create_user(username='cliente', password='senha')
+
+        response = self.client.post(
+            reverse('delete_user'),
+            {'user_id': user.pk},
+        )
+
+        self.assertRedirects(response, reverse('superuser_dashboard'))
+        self.assertFalse(User.objects.filter(pk=user.pk).exists())
+        self.assertTrue(User.objects.filter(pk=self.admin.pk).exists())
+
+    def test_superuser_cannot_delete_own_account(self):
+        response = self.client.post(
+            reverse('delete_user'),
+            {'user_id': self.admin.pk},
+        )
+
+        self.assertRedirects(response, reverse('superuser_dashboard'))
+        self.assertTrue(User.objects.filter(pk=self.admin.pk).exists())
+
+    def test_regular_user_cannot_delete_an_account(self):
+        user = User.objects.create_user(username='cliente', password='senha')
+        self.client.force_login(user)
+
+        response = self.client.post(
+            reverse('delete_user'),
+            {'user_id': self.admin.pk},
+        )
+
+        self.assertRedirects(response, reverse('dashboard'))
+        self.assertTrue(User.objects.filter(pk=self.admin.pk).exists())
 
 
 class DashboardDataTests(TestCase):

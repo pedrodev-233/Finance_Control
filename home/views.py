@@ -1,12 +1,13 @@
 from decimal import Decimal
 
-from django.shortcuts import render, redirect
+from django.shortcuts import get_object_or_404, render, redirect
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.models import User
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import transaction
 from django.db.models import Q, Sum
+from django.middleware.csrf import get_token
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
@@ -25,7 +26,7 @@ def authentication(request):
 
         if user is not None and user.is_superuser:
             login(request, user)
-            return redirect('dashboard')
+            return redirect('superuser_dashboard')
 
         if user is not None:
             login(request, user)
@@ -78,6 +79,55 @@ def dashboard(request):
             'goals': goals,
         },
     })
+
+
+@login_required
+def superuser_dashboard(request):
+    if not request.user.is_superuser:
+        return redirect('dashboard')
+
+    admin_data = {
+        'current_user_id': request.user.pk,
+        'users': list(
+            User.objects.order_by('-date_joined')
+            .values('id', 'username', 'email', 'date_joined', 'is_active', 'is_superuser')
+        ),
+        'transactions': list(
+            Transaction.objects.values('kind', 'amount')
+        ),
+        'savings': list(
+            Mysavings.objects.values('kind', 'value')
+        ),
+        'goals': list(
+            FinancialGoal.objects.values('target_amount', 'saved_amount')
+        ),
+    }
+    return render(request, 'core/superuser_dashboard.html', {
+        'admin_data': admin_data,
+        'csrf_token': get_token(request),
+    })
+
+
+@login_required
+@require_POST
+def delete_user(request):
+    if not request.user.is_superuser:
+        return redirect('dashboard')
+
+    user_id = request.POST.get('user_id', '')
+    if not user_id.isdecimal():
+        messages.error(request, 'Selecione uma conta válida para excluir.')
+        return redirect('superuser_dashboard')
+
+    user = get_object_or_404(User, pk=int(user_id))
+    if user.pk == request.user.pk:
+        messages.error(request, 'Você não pode excluir sua própria conta por este painel.')
+        return redirect('superuser_dashboard')
+
+    username = user.username
+    user.delete()
+    messages.success(request, f'A conta "{username}" foi excluída.')
+    return redirect('superuser_dashboard')
 
 
 @login_required
