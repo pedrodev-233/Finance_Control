@@ -1,3 +1,11 @@
 "GET /register/ HTTP/1.1" 500 59
 "GET /register/ HTTP/1.1" 500 59
 "GET /register/ HTTP/1.1" 500 59
+"GET /register/ HTTP/1.1" 500 59
+"GET /register/ HTTP/1.1" 500 59
+"GET /dashboard/ HTTP/1.1" 500 59
+"GET /dashboard/ HTTP/1.1" 500 59
+"GET /dashboard/ HTTP/1.1" 500 59
+"GET /dashboard/ HTTP/1.1" 500 59
+"GET /dashboard/ HTTP/1.1" 500 59
+"GET /dashboard/ HTTP/1.1" 500 59

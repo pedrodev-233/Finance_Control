@@ -119,6 +119,22 @@
     box-shadow: 0 0 0 3px rgba(163, 255, 107, .1);
 }
 
+.form-field input[aria-invalid="true"] {
+    border-color: rgba(255, 133, 115, .75);
+}
+
+.form-error,
+.form-errors {
+    color: #ff9a89;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.form-errors ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
 .login-submit {
     display: flex;
     min-height: 50px;
