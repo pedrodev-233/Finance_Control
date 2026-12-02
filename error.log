@@ -1,9 +1,0 @@
-"GET /register/ HTTP/1.1" 500 59
-"GET /register/ HTTP/1.1" 500 59
-"GET /register/ HTTP/1.1" 500 59
-"GET /register/ HTTP/1.1" 500 59
-"GET /register/ HTTP/1.1" 500 59
-You're accessing the development server over HTTPS, but it only supports HTTP.
-You're accessing the development server over HTTPS, but it only supports HTTP.
-"GET /register/ HTTP/1.1" 500 59
-"GET /register/ HTTP/1.1" 500 59
