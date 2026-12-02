@@ -1,1 +1,201 @@
+<<<<<<< HEAD
 Hello, We are developing this page. Sorry
+=======
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b0a">
+    <meta name="description" content="Acompanhe suas finanças no Finance Control.">
+    <title>Painel — Finance Control</title>
+    <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-shell">
+        <aside class="dashboard-sidebar" aria-label="Menu do Finance Control">
+            <a class="brand dashboard-brand" href="{% url 'index' %}" aria-label="Finance Control, início">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M5 22.5 12.1 15l4.8 4.7L27 8.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20.5 8.5H27v6.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span>finance<span class="brand-light">control</span></span>
+            </a>
+
+            <div class="sidebar-section-label">MENU PRINCIPAL</div>
+            <nav class="dashboard-nav" aria-label="Navegação do painel">
+                <a class="dashboard-nav-link is-active" href="#overview" aria-current="page">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+                    <span>Visão geral</span>
+                </a>
+                <a class="dashboard-nav-link" href="#savings-actions">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg>
+                    <span>Economias</span>
+                </a>
+                <a class="dashboard-nav-link" href="#goals">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>
+                    <span>Metas financeiras</span>
+                </a>
+                <a class="dashboard-nav-link" href="#reports">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5V12m5 7.5V5m5 14.5v-10m5 10V8"/></svg>
+                    <span>Moedas</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-tip">
+                    <span class="tip-icon" aria-hidden="true">✦</span>
+                    <p>Pequenos passos também constroem grandes planos.</p>
+                </div>
+                <div class="sidebar-profile">
+                    <span class="profile-avatar" aria-hidden="true">{{ request.user.username|first|upper }}</span>
+                    <span class="profile-copy">
+                        <strong>{{ request.user.get_full_name|default:request.user.username }}</strong>
+                        <small>{{ request.user.email|default:"Conta pessoal" }}</small>
+                    </span>
+                    <span class="profile-status" aria-label="Conta ativa"></span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="dashboard-main" id="overview">
+            <header class="dashboard-topbar">
+                <div class="topbar-context">
+                    <span class="topbar-label">SEU ESPAÇO FINANCEIRO</span>
+                    <span class="topbar-divider" aria-hidden="true">/</span>
+                    <span class="topbar-current">Visão geral</span>
+                </div>
+                <a class="topbar-home" href="{% url 'index' %}"><span aria-hidden="true">↗</span> Página inicial</a>
+            </header>
+
+            <div class="dashboard-content">
+                <section class="welcome-row" aria-labelledby="welcome-title">
+                    <div>
+                        <span class="eyebrow dashboard-eyebrow"><span class="status-dot"></span> SEU DINHEIRO, COM MAIS CLAREZA</span>
+                        <h1 id="welcome-title">Olá, {{ request.user.first_name|default:request.user.username }}<span class="welcome-period">.</span></h1>
+                        <p>Acompanhe sua vida financeira em um só lugar.</p>
+                    </div>
+                    <a class="add-transaction-link" href="#savings-actions"><span aria-hidden="true">＋</span> Adicionar dinheiro</a>
+                </section>
+
+                {% if messages %}
+                    <div class="dashboard-messages" role="status">
+                        {% for message in messages %}<p class="dashboard-message {{ message.tags }}">{{ message }}</p>{% endfor %}
+                    </div>
+                {% endif %}
+
+                <section class="balance-overview" aria-label="Resumo do seu saldo">
+                    <div class="balance-overview-copy">
+                        <span class="card-overline"><span class="overview-indicator"></span> SALDO TOTAL</span>
+                        <p class="balance-value" id="balance-total">R$ —</p>
+                        <p class="balance-caption">Entradas menos despesas registradas, mais economias guardadas.</p>
+                    </div>
+                    <div class="balance-decoration" aria-hidden="true">
+                        <span class="balance-decoration-ring ring-one"></span>
+                        <span class="balance-decoration-ring ring-two"></span>
+                        <span class="balance-decoration-mark">FC</span>
+                    </div>
+                    <span class="balance-card-label">VISÃO CONSOLIDADA</span>
+                </section>
+
+                <section class="panel savings-actions-panel" id="savings-actions" aria-labelledby="savings-actions-title">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-kicker">GERENCIE SUAS ECONOMIAS</span>
+                            <h2 id="savings-actions-title">Adicionar ou retirar dinheiro</h2>
+                        </div>
+                    </div>
+                    <form class="dashboard-form savings-form" method="post" action="{% url 'update_savings' %}">
+                        {% csrf_token %}
+                        <label class="dashboard-field">
+                            <span>Ação</span>
+                            <select name="kind" required>
+                                <option value="deposit">Adicionar</option>
+                                <option value="withdrawal">Retirar</option>
+                            </select>
+                        </label>
+                        <label class="dashboard-field">
+                            <span>Valor (R$)</span>
+                            <input name="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required>
+                        </label>
+                        <button class="dashboard-submit" type="submit">Atualizar economias <span aria-hidden="true">↗</span></button>
+                    </form>
+                    <p class="dashboard-form-note">A retirada não pode exceder o valor disponível em economias.</p>
+                </section>
+
+                <section class="metric-grid" aria-label="Indicadores financeiros">
+                    <article class="metric-card">
+                        <div class="metric-card-top">
+                            <span class="metric-icon income-metric" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5m0 0L6.5 10.5M12 5l5.5 5.5"/></svg>
+                            </span>
+                            <span class="metric-period">ACUMULADO</span>
+                        </div>
+                        <p class="metric-label">Entradas</p>
+                        <p class="metric-value" id="savings-added">R$ —</p>
+                        <p class="metric-note">Total adicionado às economias</p>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-card-top">
+                            <span class="metric-icon expense-metric" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14m0 0 5.5-5.5M12 19l-5.5-5.5"/></svg>
+                            </span>
+                            <span class="metric-period">ACUMULADO</span>
+                        </div>
+                        <p class="metric-label">Saídas</p>
+                        <p class="metric-value" id="savings-withdrawn">R$ —</p>
+                        <p class="metric-note">Total retirado das economias</p>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-card-top">
+                            <span class="metric-icon savings-metric" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M4 17.5 9.5 12l3.5 3.5L20 8.5M15 8.5h5v5"/></svg>
+                            </span>
+                            <span class="metric-period">ACUMULADO</span>
+                        </div>
+                        <p class="metric-label">Economias</p>
+                        <p class="metric-value" id="savings-total">R$ —</p>
+                        <p class="metric-note">Economias cadastradas</p>
+                    </article>
+                </section>
+
+                
+                <section class="panel goals-panel goals-wide" id="goals">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-kicker">UM PASSO DE CADA VEZ</span>
+                            <h2>Metas financeiras</h2>
+                        </div>
+                        <span class="goal-sparkle" aria-hidden="true">✦</span>
+                    </div>
+                    <form class="dashboard-form goal-form" method="post" action="{% url 'add_financial_goal' %}">
+                        {% csrf_token %}
+                        <label class="dashboard-field">
+                            <span>Nome da meta</span>
+                            <input name="title" type="text" maxlength="120" placeholder="Ex.: Viagem, reserva de emergência" required>
+                        </label>
+                        <label class="dashboard-field">
+                            <span>Valor desejado (R$)</span>
+                            <input name="target_amount" type="number" min="0.01" step="0.01" placeholder="0,00" required>
+                        </label>
+                        <button class="dashboard-submit" type="submit">Criar meta <span aria-hidden="true">↗</span></button>
+                    </form>
+                    <div class="goal-list" id="goal-list"></div>
+                </section>
+
+                <footer class="dashboard-footer">
+                    <span><span class="footer-status-dot"></span> Seus dados são privados e protegidos</span>
+                    <span>Finance Control <span aria-hidden="true">·</span> Mais clareza para seguir em frente</span>
+                </footer>
+            </div>
+        </main>
+    </div>
+    {{ dashboard_data|json_script:"dashboard-data" }}
+    <script src="{% static 'js/dashboard.js' %}" defer></script>
+</body>
+</html>
+>>>>>>> 451569b (Feat: Dashboard)
