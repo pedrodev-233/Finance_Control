@@ -35,7 +35,6 @@ def authentication(request):
 
 def register(request):
     if request.method == 'POST':
-<<<<<<< HEAD
         name = request.POST.get('username')
         password = request.POST.get('password')
         email = request.POST.get('email')
@@ -43,7 +42,7 @@ def register(request):
 
         if new_user is not None:
             login(request, new_user)
-=======
+
         nome = request.POST.get('username')
         senha = request.POST.get('password')
         email = request.POST.get('email')
@@ -51,7 +50,6 @@ def register(request):
         if nome and senha and email and not User.objects.filter(username=nome).exists():
             user = User.objects.create_user(username=nome, password=senha, email=email)
             login(request, user)
->>>>>>> 451569b (Feat: Dashboard)
             return redirect('dashboard')
 
     return render(request, 'core/register.html')
