@@ -43,14 +43,6 @@ def register(request):
 
         if new_user is not None:
             login(request, new_user)
-
-        nome = request.POST.get('username')
-        senha = request.POST.get('password')
-        email = request.POST.get('email')
-
-        if nome and senha and email and not User.objects.filter(username=nome).exists():
-            user = User.objects.create_user(username=nome, password=senha, email=email)
-            login(request, user)
             return redirect('dashboard')
 
     return render(request, 'core/register.html')
@@ -127,6 +119,30 @@ def delete_user(request):
     username = user.username
     user.delete()
     messages.success(request, f'A conta "{username}" foi excluída.')
+    return redirect('superuser_dashboard')
+
+
+@login_required
+@require_POST
+def set_user_active_status(request):
+    if not request.user.is_superuser:
+        return redirect('dashboard')
+
+    user_id = request.POST.get('user_id', '')
+    active_value = request.POST.get('is_active', '')
+    if not user_id.isdecimal() or active_value not in ('0', '1'):
+        messages.error(request, 'Selecione uma conta e um status válidos.')
+        return redirect('superuser_dashboard')
+
+    user = get_object_or_404(User, pk=int(user_id))
+    if user.pk == request.user.pk:
+        messages.error(request, 'Você não pode bloquear sua própria conta por este painel.')
+        return redirect('superuser_dashboard')
+
+    user.is_active = active_value == '1'
+    user.save(update_fields=['is_active'])
+    action = 'reativada' if user.is_active else 'bloqueada'
+    messages.success(request, f'A conta "{user.username}" foi {action}.')
     return redirect('superuser_dashboard')
 
 

@@ -6,134 +6,225 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#090b0a">
     <meta name="description" content="Painel administrativo do Finance Control.">
-    <title>Administração — Finance Control</title>
+    <title>Painel administrativo — Finance Control</title>
     <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
     <link rel="stylesheet" href="{% static 'css/superuser.css' %}">
     <script src="{% static 'js/superuser.js' %}" defer></script>
 </head>
-<body class="superuser-page">
-    <header class="admin-header">
-        <a class="brand" href="{% url 'index' %}" aria-label="Finance Control, início">
-            <span class="brand-mark" aria-hidden="true">
-                <svg viewBox="0 0 32 32" fill="none">
-                    <path d="M5 22.5 12.1 15l4.8 4.7L27 8.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M20.5 8.5H27v6.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </span>
-            <span>finance<span class="brand-light">control</span></span>
-        </a>
-        <div class="admin-header-actions">
-            <a class="admin-site-link" href="{% url 'dashboard' %}">Meu dashboard</a>
-            <a class="admin-console-link" href="{% url 'admin:index' %}">Abrir Django Admin <span aria-hidden="true">↗</span></a>
-        </div>
-    </header>
+<body class="dashboard-page superuser-page">
+    <div class="dashboard-shell">
+        <aside class="dashboard-sidebar" aria-label="Menu administrativo">
+            <a class="brand dashboard-brand" href="{% url 'index' %}" aria-label="Finance Control, início">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M5 22.5 12.1 15l4.8 4.7L27 8.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20.5 8.5H27v6.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span>finance<span class="brand-light">control</span></span>
+            </a>
 
-    <main class="admin-main">
-        <section class="admin-welcome">
-            <div>
-                <span class="admin-eyebrow"><span class="admin-status-dot"></span> ÁREA RESTRITA · SUPERUSER</span>
-                <h1>Painel administrativo<span>.</span></h1>
-                <p>Visão geral das contas e da atividade do Finance Control.</p>
+            <div class="sidebar-section-label">ADMINISTRAÇÃO</div>
+            <nav class="dashboard-nav" aria-label="Navegação administrativa">
+                <a class="dashboard-nav-link is-active" href="#overview" aria-current="page">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+                    <span>Visão geral</span>
+                </a>
+                <a class="dashboard-nav-link" href="#accounts">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20m6-9a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm6-6.5a3.5 3.5 0 0 1 0 6.8m1 3.7h1.5a3.5 3.5 0 0 1 3.5 3.5V20"/></svg>
+                    <span>Contas de usuário</span>
+                </a>
+                <a class="dashboard-nav-link" href="#quick-access">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v17m-8.5-8.5h17M5.5 5.5l13 13m0-13-13 13"/></svg>
+                    <span>Atalhos</span>
+                </a>
+                <a class="dashboard-nav-link" href="{% url 'dashboard' %}">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4l2.5 2.5"/></svg>
+                    <span>Dashboard pessoal</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-tip">
+                    <span class="tip-icon" aria-hidden="true">✦</span>
+                    <p>Área administrativa com acesso restrito.</p>
+                </div>
+                <div class="sidebar-profile">
+                    <span class="profile-avatar" aria-hidden="true">{{ request.user.username|first|upper }}</span>
+                    <span class="profile-copy">
+                        <strong>{{ request.user.username }}</strong>
+                        <small>Superusuário</small>
+                    </span>
+                    <span class="profile-status" aria-label="Conta ativa"></span>
+                </div>
             </div>
-            <div class="admin-user-chip">
-                <span class="admin-avatar" aria-hidden="true">{{ request.user.username|first|upper }}</span>
-                <span><strong>{{ request.user.username }}</strong><small>Superusuário</small></span>
-            </div>
-        </section>
+        </aside>
 
-        {% if messages %}
-            <div class="admin-messages" role="status">
-                {% for message in messages %}<p class="admin-message {{ message.tags }}">{{ message }}</p>{% endfor %}
-            </div>
-        {% endif %}
+        <main class="dashboard-main" id="overview">
+            <header class="dashboard-topbar">
+                <div class="topbar-context">
+                    <span class="topbar-label">ÁREA RESTRITA</span>
+                    <span class="topbar-divider" aria-hidden="true">/</span>
+                    <span class="topbar-current">Painel administrativo</span>
+                </div>
+                <a class="topbar-home" href="{% url 'dashboard' %}"><span aria-hidden="true">↗</span> Dashboard pessoal</a>
+            </header>
 
-        <section class="admin-stat-grid" aria-label="Indicadores gerais">
-            <article class="admin-stat-card">
-                <span class="admin-stat-icon users-icon" aria-hidden="true">◎</span>
-                <span class="admin-stat-label">Contas cadastradas</span>
-                <strong id="admin-user-count">—</strong>
-                <small>Total de usuários</small>
-            </article>
-            <article class="admin-stat-card">
-                <span class="admin-stat-icon active-icon" aria-hidden="true">✓</span>
-                <span class="admin-stat-label">Contas ativas</span>
-                <strong id="admin-active-count">—</strong>
-                <small>Usuários habilitados</small>
-            </article>
-            <article class="admin-stat-card">
-                <span class="admin-stat-icon transactions-icon" aria-hidden="true">↗</span>
-                <span class="admin-stat-label">Movimentações</span>
-                <strong id="admin-transaction-count">—</strong>
-                <small>Total registradas</small>
-            </article>
-            <article class="admin-stat-card">
-                <span class="admin-stat-icon savings-icon" aria-hidden="true">◇</span>
-                <span class="admin-stat-label">Economias guardadas</span>
-                <strong id="admin-savings-total">—</strong>
-                <small>Depósitos menos retiradas</small>
-            </article>
-            <article class="admin-stat-card">
-                <span class="admin-stat-icon goals-icon" aria-hidden="true">◎</span>
-                <span class="admin-stat-label">Metas financeiras</span>
-                <strong id="admin-goal-count">—</strong>
-                <small>Metas cadastradas</small>
-            </article>
-            <article class="admin-stat-card">
-                <span class="admin-stat-icon balance-icon" aria-hidden="true">R$</span>
-                <span class="admin-stat-label">Fluxo registrado</span>
-                <strong id="admin-net-flow">—</strong>
-                <small>Entradas menos despesas</small>
-            </article>
-        </section>
-
-        <section class="admin-content-grid">
-            <article class="admin-panel accounts-panel">
-                <div class="admin-panel-heading">
+            <div class="dashboard-content">
+                <section class="welcome-row" aria-labelledby="admin-title">
                     <div>
-                        <span class="admin-panel-kicker">GERENCIAMENTO DE ACESSO</span>
-                        <h2>Contas de usuário</h2>
+                        <span class="eyebrow dashboard-eyebrow"><span class="status-dot"></span> VISÃO GERAL DA PLATAFORMA</span>
+                        <h1 id="admin-title">Painel administrativo<span class="welcome-period">.</span></h1>
+                        <p>Contas, movimentações e metas cadastradas no Finance Control.</p>
                     </div>
-                    <a class="admin-panel-link" href="{% url 'admin:auth_user_changelist' %}">Gerenciar contas <span aria-hidden="true">↗</span></a>
-                </div>
-                <div class="admin-table-scroll">
-                    <table class="accounts-table">
-                        <thead>
-                            <tr><th>Usuário</th><th>E-mail</th><th>Cadastro</th><th>Status</th><th>Ação</th></tr>
-                        </thead>
-                        <tbody id="admin-users-list" data-delete-url="{% url 'delete_user' %}"></tbody>
-                    </table>
-                </div>
-                <div class="admin-empty-state" id="admin-users-empty" hidden>Nenhuma conta cadastrada.</div>
-                <div id="admin-csrf-token" hidden>{% csrf_token %}</div>
-            </article>
+                    <a class="add-transaction-link" href="#accounts"><span aria-hidden="true">↓</span> Gerenciar contas</a>
+                </section>
 
-            <aside class="admin-panel quick-panel">
-                <span class="admin-panel-kicker">ATALHOS</span>
-                <h2>Administração</h2>
-                <a class="admin-quick-link" href="{% url 'admin:index' %}">
-                    <span class="quick-link-icon" aria-hidden="true">⚙</span>
-                    <span><strong>Área administrativa</strong><small>Gerenciar dados e registros</small></span>
-                    <span class="quick-link-arrow" aria-hidden="true">↗</span>
-                </a>
-                <a class="admin-quick-link" href="{% url 'admin:home_transaction_changelist' %}">
-                    <span class="quick-link-icon" aria-hidden="true">↔</span>
-                    <span><strong>Movimentações</strong><small>Consultar registros financeiros</small></span>
-                    <span class="quick-link-arrow" aria-hidden="true">↗</span>
-                </a>
-                <a class="admin-quick-link" href="{% url 'admin:home_financialgoal_changelist' %}">
-                    <span class="quick-link-icon" aria-hidden="true">◎</span>
-                    <span><strong>Metas</strong><small>Acompanhar objetivos cadastrados</small></span>
-                    <span class="quick-link-arrow" aria-hidden="true">↗</span>
-                </a>
-                <div class="admin-access-note"><span class="admin-status-dot"></span> Esta área é visível somente para superusuários.</div>
-            </aside>
-        </section>
+                {% if messages %}
+                    <div class="dashboard-messages" role="status">
+                        {% for message in messages %}<p class="dashboard-message {{ message.tags }}">{{ message }}</p>{% endfor %}
+                    </div>
+                {% endif %}
 
-        <footer class="admin-footer">
-            <span>Finance Control <span aria-hidden="true">·</span> Administração</span>
-            <a href="{% url 'index' %}">Voltar ao site ↗</a>
-        </footer>
-    </main>
+                <section class="metric-grid" aria-label="Indicadores gerais">
+                    <article class="metric-card">
+                        <div class="metric-card-top">
+                            <span class="metric-icon" aria-hidden="true">◎</span>
+                            <span class="metric-period">PLATAFORMA</span>
+                        </div>
+                        <p class="metric-label">Contas cadastradas</p>
+                        <p class="metric-value" id="admin-user-count">—</p>
+                        <p class="metric-note">Total de usuários</p>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-card-top">
+                            <span class="metric-icon savings-metric" aria-hidden="true">✓</span>
+                            <span class="metric-period">PLATAFORMA</span>
+                        </div>
+                        <p class="metric-label">Contas ativas</p>
+                        <p class="metric-value" id="admin-active-count">—</p>
+                        <p class="metric-note">Usuários habilitados</p>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-card-top">
+                            <span class="metric-icon expense-metric" aria-hidden="true">↗</span>
+                            <span class="metric-period">PLATAFORMA</span>
+                        </div>
+                        <p class="metric-label">Movimentações</p>
+                        <p class="metric-value" id="admin-transaction-count">—</p>
+                        <p class="metric-note">Total registradas</p>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-card-top">
+                            <span class="metric-icon savings-metric" aria-hidden="true">◇</span>
+                            <span class="metric-period">ACUMULADO</span>
+                        </div>
+                        <p class="metric-label">Economias guardadas</p>
+                        <p class="metric-value" id="admin-savings-total">—</p>
+                        <p class="metric-note">Depósitos menos retiradas</p>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-card-top">
+                            <span class="metric-icon" aria-hidden="true">◎</span>
+                            <span class="metric-period">PLATAFORMA</span>
+                        </div>
+                        <p class="metric-label">Metas financeiras</p>
+                        <p class="metric-value" id="admin-goal-count">—</p>
+                        <p class="metric-note">Metas cadastradas</p>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-card-top">
+                            <span class="metric-icon income-icon" aria-hidden="true">R$</span>
+                            <span class="metric-period">ACUMULADO</span>
+                        </div>
+                        <p class="metric-label">Fluxo registrado</p>
+                        <p class="metric-value" id="admin-net-flow">—</p>
+                        <p class="metric-note">Entradas menos despesas</p>
+                    </article>
+                </section>
+
+                <section class="primary-grid admin-content-grid" aria-label="Gerenciamento administrativo">
+                    <article class="panel accounts-panel" id="accounts">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">GERENCIAMENTO DE ACESSO</span>
+                                <h2>Contas de usuário</h2>
+                            </div>
+                            <span class="account-management-note">Ações por conta</span>
+                        </div>
+                        <div class="admin-table-scroll">
+                            <table class="accounts-table">
+                                <thead>
+                                    <tr><th>Usuário</th><th>E-mail</th><th>Cadastro</th><th>Status</th><th>Ações</th></tr>
+                                </thead>
+                                <tbody>
+                                    {% for account in admin_data.users %}
+                                        <tr>
+                                            <td>
+                                                <span class="account-username">{{ account.username }}</span>
+                                                {% if account.is_superuser %}<span class="account-role">Admin</span>{% endif %}
+                                            </td>
+                                            <td><span class="account-email">{{ account.email|default:"—" }}</span></td>
+                                            <td>{{ account.date_joined|date:"d/m/Y" }}</td>
+                                            <td><span class="account-status{% if not account.is_active %} is-inactive{% endif %}">{% if account.is_active %}Ativa{% else %}Inativa{% endif %}</span></td>
+                                            <td>
+                                                <div class="user-actions">
+                                                    {% if account.id != admin_data.current_user_id %}
+                                                        <form method="post" action="{% url 'set_user_active_status' %}" class="user-action-form" data-confirm="{% if account.is_active %}Bloquear esta conta? O usuário não poderá entrar no site.{% else %}Reativar esta conta?{% endif %}">
+                                                            {% csrf_token %}
+                                                            <input type="hidden" name="user_id" value="{{ account.id }}">
+                                                            <input type="hidden" name="is_active" value="{% if account.is_active %}0{% else %}1{% endif %}">
+                                                            <button type="submit" class="user-status-button">{% if account.is_active %}Bloquear{% else %}Reativar{% endif %}</button>
+                                                        </form>
+                                                        <form method="post" action="{% url 'delete_user' %}" class="user-action-form" data-confirm="Excluir esta conta? Esta ação não pode ser desfeita.">
+                                                            {% csrf_token %}
+                                                            <input type="hidden" name="user_id" value="{{ account.id }}">
+                                                            <button type="submit" class="user-delete-button">Excluir</button>
+                                                        </form>
+                                                    {% else %}
+                                                        <button type="button" class="user-status-button" disabled title="Sua própria conta não pode ser alterada.">{% if account.is_active %}Bloquear{% else %}Reativar{% endif %}</button>
+                                                        <button type="button" class="user-delete-button" disabled title="Sua própria conta não pode ser alterada.">Excluir</button>
+                                                    {% endif %}
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr><td colspan="5">Nenhuma conta cadastrada.</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <aside class="panel quick-panel" id="quick-access">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">ATALHOS</span>
+                                <h2>Administração</h2>
+                            </div>
+                        </div>
+                        <a class="admin-quick-link" href="#accounts">
+                            <span class="quick-link-icon" aria-hidden="true">◎</span>
+                            <span><strong>Contas de usuário</strong><small>Consultar ou excluir contas</small></span>
+                            <span class="quick-link-arrow" aria-hidden="true">↓</span>
+                        </a>
+                        <a class="admin-quick-link" href="#overview">
+                            <span class="quick-link-icon" aria-hidden="true">↗</span>
+                            <span><strong>Indicadores da plataforma</strong><small>Ver os totais gerais do sistema</small></span>
+                            <span class="quick-link-arrow" aria-hidden="true">↑</span>
+                        </a>
+                        <div class="admin-access-note"><span class="status-dot"></span> Visível somente para superusuários.</div>
+                    </aside>
+                </section>
+
+                <footer class="dashboard-footer">
+                    <span><span class="footer-status-dot"></span> Área protegida para administração</span>
+                    <span>Finance Control <span aria-hidden="true">·</span> <a href="{% url 'index' %}">Voltar ao site</a></span>
+                </footer>
+            </div>
+        </main>
+    </div>
 
     {{ admin_data|json_script:"admin-dashboard-data" }}
 </body>

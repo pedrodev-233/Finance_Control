@@ -116,6 +116,12 @@ class SuperuserDashboardTests(TestCase):
         )
         self.assertEqual(response.context['admin_data']['current_user_id'], self.admin.pk)
         self.assertContains(response, 'name="csrfmiddlewaretoken"')
+        self.assertContains(response, f'action="{reverse("set_user_active_status")}"')
+        self.assertContains(response, 'Bloquear')
+        self.assertContains(response, 'Excluir')
+        self.assertContains(response, 'user-status-button" disabled')
+        self.assertContains(response, 'user-delete-button" disabled')
+        self.assertNotContains(response, '/admin/')
 
     def test_regular_user_cannot_open_admin_dashboard(self):
         user = User.objects.create_user(username='cliente', password='senha')
@@ -157,6 +163,50 @@ class SuperuserDashboardTests(TestCase):
 
         self.assertRedirects(response, reverse('dashboard'))
         self.assertTrue(User.objects.filter(pk=self.admin.pk).exists())
+
+    def test_superuser_can_block_and_reactivate_another_user(self):
+        user = User.objects.create_user(username='cliente', password='senha')
+
+        blocked_response = self.client.post(
+            reverse('set_user_active_status'),
+            {'user_id': user.pk, 'is_active': '0'},
+        )
+
+        self.assertRedirects(blocked_response, reverse('superuser_dashboard'))
+        user.refresh_from_db()
+        self.assertFalse(user.is_active)
+
+        reactivated_response = self.client.post(
+            reverse('set_user_active_status'),
+            {'user_id': user.pk, 'is_active': '1'},
+        )
+
+        self.assertRedirects(reactivated_response, reverse('superuser_dashboard'))
+        user.refresh_from_db()
+        self.assertTrue(user.is_active)
+
+    def test_superuser_cannot_block_own_account(self):
+        response = self.client.post(
+            reverse('set_user_active_status'),
+            {'user_id': self.admin.pk, 'is_active': '0'},
+        )
+
+        self.assertRedirects(response, reverse('superuser_dashboard'))
+        self.admin.refresh_from_db()
+        self.assertTrue(self.admin.is_active)
+
+    def test_regular_user_cannot_change_account_status(self):
+        user = User.objects.create_user(username='cliente', password='senha')
+        self.client.force_login(user)
+
+        response = self.client.post(
+            reverse('set_user_active_status'),
+            {'user_id': self.admin.pk, 'is_active': '0'},
+        )
+
+        self.assertRedirects(response, reverse('dashboard'))
+        self.admin.refresh_from_db()
+        self.assertTrue(self.admin.is_active)
 
 
 class DashboardDataTests(TestCase):
