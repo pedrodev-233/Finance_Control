@@ -13,6 +13,7 @@ from django.views.decorators.http import require_POST
 
 from .forms import FinancialGoalForm, SavingsMovementForm
 from .models import FinancialGoal, Mysavings, Transaction
+import yfinance as yf
 
 # Create your views here.
 def index(request):
@@ -62,6 +63,13 @@ def dashboard(request):
         FinancialGoal.objects.filter(owner=request.user)
         .values('title', 'target_amount', 'saved_amount', 'deadline')
     )
+    values = ['BRL=X', 'EURBRL=X', 'BTC-BRL']
+    
+    dados = yf.download(values, period='1d', interval='1d')
+    dolar_value = dados['Close']['BRL=X'].iloc[0]
+    euro_value = dados['Close']['EURBRL=X'].iloc[0]
+    bitcoin_value = dados['Close']['BTC-BRL'].iloc[0]
+    
 
     return render(request, 'core/dashboard.html', {
         'dashboard_data': {
@@ -70,8 +78,9 @@ def dashboard(request):
             'savings': savings,
             'goals': goals,
         },
-    })
-
+        'dolar_value': dolar_value,
+        'euro_value': euro_value,
+        'bitcoin_value': bitcoin_value,})
 
 @login_required
 def superuser_dashboard(request):
