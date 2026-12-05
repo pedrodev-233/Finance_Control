@@ -1,0 +1,1 @@
+web: gunicorn Finance_Control.wsgi:aplication

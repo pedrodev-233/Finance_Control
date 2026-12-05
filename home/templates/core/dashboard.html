@@ -9,6 +9,13 @@
     <title>Painel — Finance Control</title>
     <link rel="stylesheet" href="{% static 'css/landing.css' %}">
     <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<<<<<<< HEAD
+=======
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    <link rel="icon" href="{% static 'icons/logo.png' %}" type="image/x-icon">
+    <meta name="theme-color" content="#17241f">
+    <meta name="mobile-web-app-capable" content="yes">
+>>>>>>> main
 </head>
 <body class="dashboard-page">
     <div class="dashboard-shell">
@@ -160,7 +167,50 @@
                     </article>
                 </section>
 
+<<<<<<< HEAD
                 
+=======
+                <section class="panel currencies-panel" id="reports" aria-labelledby="currencies-title">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-kicker">MERCADO INTERNACIONAL</span>
+                            <h2 id="currencies-title">Moedas e ativos digitais</h2>
+                        </div>
+                        <span class="currency-base-label">Cotações em BRL</span>
+                    </div>
+                    <div class="currency-grid" id="currency-grid" aria-live="polite">
+                        <article class="currency-card" data-currency-code="USD">
+                            <div class="currency-card-heading">
+                                <span class="currency-symbol currency-usd" aria-hidden="true">$</span>
+                                <div class="currency-name"><strong>Dólar americano</strong><span>USD</span></div>
+                            </div>
+                            <p class="currency-value">
+                                R$ {{ dolar_value|floatformat:2 }}
+                            </p>
+                        </article>
+                        <article class="currency-card" data-currency-code="EUR">
+                            <div class="currency-card-heading">
+                                <span class="currency-symbol currency-eur" aria-hidden="true">€</span>
+                                <div class="currency-name"><strong>Euro</strong><span>EUR</span></div>
+                            </div>
+                            <p class="currency-value">
+                                R$ {{ euro_value|floatformat:2 }}
+                            </p>
+                        </article>
+                        <article class="currency-card" data-currency-code="BTC">
+                            <div class="currency-card-heading">
+                                <span class="currency-symbol currency-btc" aria-hidden="true">₿</span>
+                                <div class="currency-name"><strong>Bitcoin</strong><span>BTC</span></div>
+                            </div>
+                            <p class="currency-value">
+                                R$ {{ bitcoin_value|floatformat:2 }}
+                            </p>
+                        </article>
+                    </div>
+                    <p class="currency-note">Valores de referência; as cotações podem variar ao longo do dia.</p>
+                </section>
+
+>>>>>>> main
                 <section class="panel goals-panel goals-wide" id="goals">
                     <div class="panel-heading">
                         <div>

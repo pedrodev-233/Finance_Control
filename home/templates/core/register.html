@@ -9,6 +9,10 @@
     <title>Criar conta — Finance Control</title>
     <link rel="stylesheet" href="{% static 'css/landing.css' %}">
     <link rel="stylesheet" href="{% static 'css/authentication.css' %}">
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    <meta name="theme-color" content="#17241f">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="icon" href="{% static 'icons/logo.png' %}" type="image/x-icon">
 </head>
 <body class="authentication-page">
     <header class="authentication-header">
@@ -22,7 +26,7 @@
             <span>finance<span class="brand-light">control</span></span>
         </a>
         <a class="back-link" href="{% url 'index' %}"><span aria-hidden="true">←</span> Voltar ao início</a>
-    </header>
+    </header> 
 
     <main class="authentication-main">
         <div class="authentication-glow" aria-hidden="true"></div>
