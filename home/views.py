@@ -1,7 +1,5 @@
 from decimal import Decimal
-from django.shortcuts import render, redirect
 from django.shortcuts import get_object_or_404, render, redirect
-
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.models import User
 from django.contrib.auth.decorators import login_required
@@ -9,13 +7,11 @@ from django.contrib import messages
 from django.db import transaction
 from django.db.models import Q, Sum
 from django.middleware.csrf import get_token
-
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from .forms import FinancialGoalForm, SavingsMovementForm
+from .forms import FinancialGoalForm, SavingsMovementForm, RegisterUserForm
 from .models import FinancialGoal, Mysavings, Transaction
-
 import yfinance as yf
 
 # Create your views here.
@@ -39,20 +35,15 @@ def authentication(request):
     return render(request, 'core/authentication.html')
 
 def register(request):
+    form = RegisterUserForm(request.POST or None)
+
+
     if request.method == 'POST':
-        nome = request.POST.get('username')
-        senha = request.POST.get('password')
-        email = request.POST.get('email')
-
-        if nome and senha and email and not User.objects.filter(username=nome).exists():
-            user = User.objects.create_user(username=nome, password=senha, email=email)
-            login(request, user)
-
-        name = request.POST.get('username')
-        password = request.POST.get('password')
-        email = request.POST.get('email')
-        new_user = User.objects.create_user(username=name, password=password, email=email)
-
+        if form.is_valid():
+            new_user = form.save(commit=False)
+            new_user.set_password(form.cleaned_data['password'])
+            new_user.save()
+            
         if new_user is not None:
             login(request, new_user)
             return redirect('dashboard')
@@ -74,7 +65,6 @@ def dashboard(request):
         FinancialGoal.objects.filter(owner=request.user)
         .values('title', 'target_amount', 'saved_amount', 'deadline')
     )
-
     values = ['BRL=X', 'EURBRL=X', 'BTC-BRL']
     
     dados = yf.download(values, period='1d', interval='1d')
@@ -90,7 +80,6 @@ def dashboard(request):
             'savings': savings,
             'goals': goals,
         },
-
         'dolar_value': dolar_value,
         'euro_value': euro_value,
         'bitcoin_value': bitcoin_value,})
@@ -119,7 +108,6 @@ def superuser_dashboard(request):
     return render(request, 'core/superuser_dashboard.html', {
         'admin_data': admin_data,
         'csrf_token': get_token(request),
-
     })
 
 

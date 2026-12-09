@@ -3,14 +3,11 @@ from .views import (
     add_financial_goal,
     authentication,
     dashboard,
-    index,
-    register,
     delete_user,
     index,
     register,
     set_user_active_status,
     superuser_dashboard,
-
     update_savings,
 )
 
