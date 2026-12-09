@@ -1,5 +1,4 @@
 from decimal import Decimal
-
 from django.shortcuts import get_object_or_404, render, redirect
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.models import User
@@ -11,7 +10,7 @@ from django.middleware.csrf import get_token
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from .forms import FinancialGoalForm, SavingsMovementForm
+from .forms import FinancialGoalForm, SavingsMovementForm, RegisterUserForm
 from .models import FinancialGoal, Mysavings, Transaction
 import yfinance as yf
 
@@ -36,12 +35,15 @@ def authentication(request):
     return render(request, 'core/authentication.html')
 
 def register(request):
-    if request.method == 'POST':
-        name = request.POST.get('username')
-        password = request.POST.get('password')
-        email = request.POST.get('email')
-        new_user = User.objects.create_user(username=name, password=password, email=email)
+    form = RegisterUserForm(request.POST or None)
 
+
+    if request.method == 'POST':
+        if form.is_valid():
+            new_user = form.save(commit=False)
+            new_user.set_password(form.cleaned_data['password'])
+            new_user.save()
+            
         if new_user is not None:
             login(request, new_user)
             return redirect('dashboard')

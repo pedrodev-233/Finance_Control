@@ -127,3 +127,37 @@ Traceback (most recent call last):
                     f'is not JSON serializable')
 TypeError: Object of type DataFrame is not JSON serializable
 "GET /dashboard/ HTTP/1.1" 500 179543
+Internal Server Error: /register/
+Traceback (most recent call last):
+  File "C:\Users\Admin\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Admin\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Admin\Desktop\Projetos\Finance_Control\home\views.py", line 38, in register
+    form = RegisterUserForm(request.POST or None)
+  File "C:\Users\Admin\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\django\forms\models.py", line 364, in __init__
+    raise ValueError("ModelForm has no model class specified.")
+ValueError: ModelForm has no model class specified.
+"GET /register/ HTTP/1.1" 500 73655
+Internal Server Error: /register/
+Traceback (most recent call last):
+  File "C:\Users\Admin\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Admin\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Admin\Desktop\Projetos\Finance_Control\home\views.py", line 47, in register
+    dados = form.cleaned_data
+            ^^^^^^^^^^^^^^^^^
+AttributeError: 'RegisterUserForm' object has no attribute 'cleaned_data'. Did you mean: 'changed_data'?
+"GET /register/ HTTP/1.1" 500 67819
+Internal Server Error: /register/
+Traceback (most recent call last):
+  File "C:\Users\Admin\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Admin\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Admin\Desktop\Projetos\Finance_Control\home\views.py", line 51, in register
+    if new_user is not None:
+       ^^^^^^^^
+UnboundLocalError: cannot access local variable 'new_user' where it is not associated with a value
+"GET /register/ HTTP/1.1" 500 67826

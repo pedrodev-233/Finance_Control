@@ -1,8 +1,7 @@
 from decimal import Decimal
-
 from django import forms
-
 from .models import FinancialGoal, Mysavings
+from django.contrib.auth.models import User
 
 
 class SavingsMovementForm(forms.Form):
@@ -18,3 +17,8 @@ class FinancialGoalForm(forms.ModelForm):
     class Meta:
         model = FinancialGoal
         fields = ('title', 'target_amount')
+
+class RegisterUserForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ('username', 'email', 'password')
