@@ -7,11 +7,10 @@ from django.contrib import messages
 from django.db import transaction
 from django.db.models import Q, Sum
 from django.middleware.csrf import get_token
-from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from .forms import FinancialGoalForm, SavingsMovementForm, RegisterUserForm
-from .models import FinancialGoal, Mysavings, Transaction
+from .models import FinancialGoal, Mysavings
 import yfinance as yf
 
 # Create your views here.
@@ -36,8 +35,6 @@ def authentication(request):
 
 def register(request):
     form = RegisterUserForm(request.POST or None)
-
-
     if request.method == 'POST':
         if form.is_valid():
             new_user = form.save(commit=False)
@@ -52,15 +49,7 @@ def register(request):
 
 @login_required
 def dashboard(request):
-    transactions = list(
-        Transaction.objects.filter(owner=request.user)
-        .select_related('category')
-        .order_by('-date', '-created_at')
-        .values('description', 'kind', 'amount', 'date', 'category__name')
-    )
-    savings = list(
-        Mysavings.objects.filter(owner=request.user).values('value', 'kind')
-    )
+    savings = list(Mysavings.objects.filter(owner=request.user).values('value', 'kind'))
     goals = list(
         FinancialGoal.objects.filter(owner=request.user)
         .values('title', 'target_amount', 'saved_amount', 'deadline')
@@ -75,8 +64,6 @@ def dashboard(request):
 
     return render(request, 'core/dashboard.html', {
         'dashboard_data': {
-            'as_of': timezone.localdate(),
-            'transactions': transactions,
             'savings': savings,
             'goals': goals,
         },
@@ -95,16 +82,8 @@ def superuser_dashboard(request):
             User.objects.order_by('-date_joined')
             .values('id', 'username', 'email', 'date_joined', 'is_active', 'is_superuser')
         ),
-        'transactions': list(
-            Transaction.objects.values('kind', 'amount')
-        ),
-        'savings': list(
-            Mysavings.objects.values('kind', 'value')
-        ),
-        'goals': list(
-            FinancialGoal.objects.values('target_amount', 'saved_amount')
-        ),
-    }
+        'savings': list(Mysavings.objects.values('kind', 'value')), 'goals': list(FinancialGoal.objects.values('target_amount', 'saved_amount'))
+        }
     return render(request, 'core/superuser_dashboard.html', {
         'admin_data': admin_data,
         'csrf_token': get_token(request),

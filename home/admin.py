@@ -1,21 +1,6 @@
 from django.contrib import admin
 
-from .models import Category, FinancialGoal, Mysavings, Transaction
-
-
-@admin.register(Category)
-class CategoryAdmin(admin.ModelAdmin):
-    list_display = ('name', 'kind', 'owner')
-    list_filter = ('kind',)
-    search_fields = ('name', 'owner__username')
-
-
-@admin.register(Transaction)
-class TransactionAdmin(admin.ModelAdmin):
-    list_display = ('description', 'kind', 'amount', 'date', 'category', 'owner')
-    list_filter = ('kind', 'date', 'category')
-    search_fields = ('description', 'owner__username', 'category__name')
-    date_hierarchy = 'date'
+from .models import FinancialGoal, Mysavings
 
 
 @admin.register(FinancialGoal)

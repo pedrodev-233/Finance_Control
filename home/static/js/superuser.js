@@ -6,7 +6,6 @@
 
     const data = JSON.parse(dataElement.textContent);
     const users = data.users || [];
-    const transactions = data.transactions || [];
     const savings = data.savings || [];
     const goals = data.goals || [];
     const currency = new Intl.NumberFormat('pt-BR', {
@@ -26,7 +25,6 @@
     document.getElementById('admin-user-count').textContent = users.length;
     document.getElementById('admin-active-count').textContent = users
         .filter((user) => user.is_active).length;
-    document.getElementById('admin-transaction-count').textContent = transactions.length;
 
     const savingsTotal = savings.reduce((sum, movement) => {
         const amount = toCents(movement.value);
@@ -35,12 +33,6 @@
     document.getElementById('admin-savings-total').textContent = formatCurrency(savingsTotal);
 
     document.getElementById('admin-goal-count').textContent = goals.length;
-
-    const netFlow = transactions.reduce((sum, item) => {
-        const amount = toCents(item.amount);
-        return sum + (item.kind === 'income' ? amount : -amount);
-    }, 0);
-    document.getElementById('admin-net-flow').textContent = formatCurrency(netFlow);
 
     document.querySelectorAll('.user-action-form[data-confirm]').forEach((form) => {
         form.addEventListener('submit', (event) => {

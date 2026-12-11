@@ -80,7 +80,7 @@
                         <h1 id="welcome-title">Olá, {{ request.user.first_name|default:request.user.username }}<span class="welcome-period">.</span></h1>
                         <p>Acompanhe sua vida financeira em um só lugar.</p>
                     </div>
-                    <a class="add-transaction-link" href="#savings-actions"><span aria-hidden="true">＋</span> Adicionar dinheiro</a>
+                    <a class="dashboard-action-link" href="#savings-actions"><span aria-hidden="true">＋</span> Adicionar dinheiro</a>
                 </section>
 
                 {% if messages %}
@@ -93,7 +93,7 @@
                     <div class="balance-overview-copy">
                         <span class="card-overline"><span class="overview-indicator"></span> SALDO TOTAL</span>
                         <p class="balance-value" id="balance-total">R$ —</p>
-                        <p class="balance-caption">Entradas menos despesas registradas, mais economias guardadas.</p>
+                        <p class="balance-caption">Total das suas economias guardadas, descontadas as retiradas.</p>
                     </div>
                     <div class="balance-decoration" aria-hidden="true">
                         <span class="balance-decoration-ring ring-one"></span>

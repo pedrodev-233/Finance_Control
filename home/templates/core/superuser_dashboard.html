@@ -77,9 +77,9 @@
                     <div>
                         <span class="eyebrow dashboard-eyebrow"><span class="status-dot"></span> VISÃO GERAL DA PLATAFORMA</span>
                         <h1 id="admin-title">Painel administrativo<span class="welcome-period">.</span></h1>
-                        <p>Contas, movimentações e metas cadastradas no Finance Control.</p>
+                        <p>Contas, economias e metas cadastradas no Finance Control.</p>
                     </div>
-                    <a class="add-transaction-link" href="#accounts"><span aria-hidden="true">↓</span> Gerenciar contas</a>
+                    <a class="dashboard-action-link" href="#accounts"><span aria-hidden="true">↓</span> Gerenciar contas</a>
                 </section>
 
                 {% if messages %}
@@ -109,15 +109,6 @@
                     </article>
                     <article class="metric-card">
                         <div class="metric-card-top">
-                            <span class="metric-icon expense-metric" aria-hidden="true">↗</span>
-                            <span class="metric-period">PLATAFORMA</span>
-                        </div>
-                        <p class="metric-label">Movimentações</p>
-                        <p class="metric-value" id="admin-transaction-count">—</p>
-                        <p class="metric-note">Total registradas</p>
-                    </article>
-                    <article class="metric-card">
-                        <div class="metric-card-top">
                             <span class="metric-icon savings-metric" aria-hidden="true">◇</span>
                             <span class="metric-period">ACUMULADO</span>
                         </div>
@@ -133,15 +124,6 @@
                         <p class="metric-label">Metas financeiras</p>
                         <p class="metric-value" id="admin-goal-count">—</p>
                         <p class="metric-note">Metas cadastradas</p>
-                    </article>
-                    <article class="metric-card">
-                        <div class="metric-card-top">
-                            <span class="metric-icon income-icon" aria-hidden="true">R$</span>
-                            <span class="metric-period">ACUMULADO</span>
-                        </div>
-                        <p class="metric-label">Fluxo registrado</p>
-                        <p class="metric-value" id="admin-net-flow">—</p>
-                        <p class="metric-note">Entradas menos despesas</p>
                     </article>
                 </section>
 

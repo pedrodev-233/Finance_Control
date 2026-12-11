@@ -2,12 +2,11 @@ from datetime import date
 from decimal import Decimal
 
 from django.contrib.auth.models import User
-from django.core.exceptions import ValidationError
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from .models import Category, FinancialGoal, Mysavings, Transaction
+from .models import FinancialGoal, Mysavings
 
 
 class AuthenticationViewTests(TestCase):
@@ -219,53 +218,13 @@ class DashboardDataTests(TestCase):
         response = self.client.get(reverse('dashboard'))
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.context['dashboard_data']['transactions'], [])
         self.assertEqual(response.context['dashboard_data']['savings'], [])
         self.assertEqual(response.context['dashboard_data']['goals'], [])
         self.assertContains(response, 'id="dashboard-data"')
         self.assertContains(response, 'js/dashboard.js')
 
-    def test_dashboard_aggregates_only_the_logged_in_users_data(self):
+    def test_dashboard_aggregates_only_the_logged_in_users_savings_and_goals(self):
         today = timezone.localdate()
-        income_category = Category.objects.create(
-            owner=self.user,
-            name='Salário',
-            kind=Category.INCOME,
-        )
-        expense_category = Category.objects.create(
-            owner=self.user,
-            name='Moradia',
-            kind=Category.EXPENSE,
-        )
-        other_category = Category.objects.create(
-            owner=self.other_user,
-            name='Outros',
-            kind=Category.EXPENSE,
-        )
-        Transaction.objects.create(
-            owner=self.user,
-            description='Salário',
-            kind=Transaction.INCOME,
-            amount=Decimal('100.00'),
-            date=today,
-            category=income_category,
-        )
-        Transaction.objects.create(
-            owner=self.user,
-            description='Aluguel',
-            kind=Transaction.EXPENSE,
-            amount=Decimal('55.00'),
-            date=today,
-            category=expense_category,
-        )
-        Transaction.objects.create(
-            owner=self.other_user,
-            description='Movimentação de outra conta',
-            kind=Transaction.EXPENSE,
-            amount=Decimal('900.00'),
-            date=today,
-            category=other_category,
-        )
         Mysavings.objects.create(owner=self.user, value=Decimal('25.50'))
         Mysavings.objects.create(owner=self.other_user, value=Decimal('800.00'))
         goal = FinancialGoal.objects.create(
@@ -275,18 +234,15 @@ class DashboardDataTests(TestCase):
             saved_amount=Decimal('25.00'),
             deadline=date(today.year, today.month, 28),
         )
+        FinancialGoal.objects.create(
+            owner=self.other_user,
+            title='Meta de outra conta',
+            target_amount=Decimal('500.00'),
+        )
 
         response = self.client.get(reverse('dashboard'))
 
         dashboard_data = response.context['dashboard_data']
-        self.assertEqual(
-            [item['description'] for item in dashboard_data['transactions']],
-            ['Aluguel', 'Salário'],
-        )
-        self.assertEqual(
-            [item['amount'] for item in dashboard_data['transactions']],
-            [Decimal('55.00'), Decimal('100.00')],
-        )
         self.assertEqual(
             dashboard_data['savings'],
             [{'value': Decimal('25.50'), 'kind': Mysavings.DEPOSIT}],
@@ -295,24 +251,6 @@ class DashboardDataTests(TestCase):
             [item['title'] for item in dashboard_data['goals']],
             [goal.title],
         )
-        self.assertNotContains(response, 'Movimentação de outra conta')
-
-    def test_transaction_rejects_another_users_category(self):
-        category = Category.objects.create(
-            owner=self.other_user,
-            name='Pessoal',
-            kind=Category.EXPENSE,
-        )
-        transaction = Transaction(
-            owner=self.user,
-            description='Teste',
-            kind=Transaction.EXPENSE,
-            amount=Decimal('10.00'),
-            category=category,
-        )
-
-        with self.assertRaisesMessage(ValidationError, 'A categoria deve pertencer ao mesmo usuário.'):
-            transaction.full_clean()
 
     def test_savings_deposit_is_saved_for_logged_in_user(self):
         response = self.client.post(
