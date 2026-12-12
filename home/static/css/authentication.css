@@ -135,6 +135,14 @@
     padding-left: 18px;
 }
 
+.login-error {
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 133, 115, .28);
+    border-radius: 6px;
+    background: rgba(255, 133, 115, .08);
+    color: #ff9a89;
+}
+
 .login-submit {
     display: flex;
     min-height: 50px;

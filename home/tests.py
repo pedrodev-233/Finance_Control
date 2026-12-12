@@ -61,6 +61,7 @@ class AuthenticationViewTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'core/authentication.html')
+        self.assertContains(response, 'Usuário ou senha inválidos.')
 
     def test_valid_credentials_redirect_to_dashboard(self):
         User.objects.create_user(

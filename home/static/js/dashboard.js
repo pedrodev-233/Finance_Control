@@ -112,4 +112,87 @@
     }
 
     renderGoals();
+
+    const todayDate = document.getElementById('today-date');
+    if (todayDate) {
+        todayDate.textContent = new Intl.DateTimeFormat('pt-BR', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'short',
+        }).format(new Date());
+    }
+
+    const dateKey = new Date().toISOString().slice(0, 10);
+    const habitStorageKey = `lifehub-habits-${dateKey}`;
+    const intentionStorageKey = `lifehub-intention-${dateKey}`;
+    const habitInputs = Array.from(document.querySelectorAll('[data-habit]'));
+    const todayProgress = document.getElementById('today-progress');
+
+    function updateHabitProgress() {
+        const completed = habitInputs.filter((input) => input.checked).length;
+        const progress = habitInputs.length
+            ? Math.round(completed / habitInputs.length * 100)
+            : 0;
+        if (todayProgress) {
+            todayProgress.textContent = `${progress}% concluído`;
+        }
+        localStorage.setItem(habitStorageKey, JSON.stringify(
+            habitInputs.reduce((state, input) => {
+                state[input.dataset.habit] = input.checked;
+                return state;
+            }, {}),
+        ));
+    }
+
+    let savedHabits = {};
+    try {
+        savedHabits = JSON.parse(localStorage.getItem(habitStorageKey) || '{}');
+    } catch (error) {
+        savedHabits = {};
+    }
+
+    habitInputs.forEach((input) => {
+        input.checked = Boolean(savedHabits[input.dataset.habit]);
+        input.addEventListener('change', updateHabitProgress);
+    });
+    updateHabitProgress();
+
+    const intention = document.getElementById('daily-intention');
+    const intentionCount = document.getElementById('intention-count');
+    const saveIntention = document.getElementById('save-intention');
+
+    function updateIntentionCount() {
+        if (intentionCount && intention) {
+            intentionCount.textContent = `${intention.value.length} / 180`;
+        }
+    }
+
+    if (intention) {
+        intention.value = localStorage.getItem(intentionStorageKey) || '';
+        updateIntentionCount();
+        intention.addEventListener('input', updateIntentionCount);
+    }
+
+    if (saveIntention && intention) {
+        saveIntention.addEventListener('click', () => {
+            localStorage.setItem(intentionStorageKey, intention.value.trim());
+            const originalText = saveIntention.textContent;
+            saveIntention.textContent = 'Intenção salva';
+            window.setTimeout(() => {
+                saveIntention.textContent = originalText;
+            }, 1400);
+        });
+    }
+
+    const navLinks = Array.from(document.querySelectorAll('.dashboard-nav-link'));
+    navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+            navLinks.forEach((item) => {
+                item.classList.remove('is-active');
+                item.removeAttribute('aria-current');
+            });
+            link.classList.add('is-active');
+            link.setAttribute('aria-current', 'page');
+        });
+    });
 })();

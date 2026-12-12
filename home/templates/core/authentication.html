@@ -31,24 +31,29 @@
     <main class="authentication-main">
         <div class="authentication-glow" aria-hidden="true"></div>
         <section class="login-card" aria-labelledby="login-title">
-            <span class="eyebrow"><span class="status-dot"></span> SUAS FINANÇAS, NO SEU CONTROLE</span>
+            <span class="eyebrow"><span class="status-dot"></span> SUA ROTINA, NO SEU CONTROLE</span>
             <h1 id="login-title">Que bom ter você<br><span class="text-gradient">de volta.</span></h1>
-            <p class="login-description">Entre na sua conta para continuar acompanhando sua vida financeira.</p>
+            <p class="login-description">Entre na sua conta para continuar organizando seus hábitos, metas e finanças.</p>
 
             <form class="login-form" method="post">
                 {% csrf_token %}
+                {% if login_error %}
+                    <div id="login-error" class="form-errors login-error" role="alert" aria-live="assertive">
+                        {{ login_error }}
+                    </div>
+                {% endif %}
                 <div class="form-field">
                     <label for="username">Nome de usuário</label>
-                    <input id="username" name="username" type="text" autocomplete="username" placeholder="Digite seu nome de usuário" required autofocus>
+                    <input id="username" name="username" type="text" autocomplete="username" placeholder="Digite seu nome de usuário" value="{{ username|default:'' }}" {% if login_error %}aria-invalid="true" aria-describedby="login-error"{% endif %} required autofocus>
                 </div>
                 <div class="form-field">
                     <label for="password">Senha</label>
-                    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required>
+                    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" {% if login_error %}aria-invalid="true" aria-describedby="login-error"{% endif %} required>
                 </div>
                 <button class="login-submit" type="submit">Entrar na minha conta <span aria-hidden="true">↗</span></button>
             </form>
 
-            <p class="login-note">Seus dados financeiros ficam sempre com você.</p>
+            <p class="login-note">Seu planejamento pessoal fica sempre com você.</p>
             <p class="account-switch">Ainda não tem uma conta? <a class="account-link" href="{% url 'register' %}">Cadastre-se</a></p>
         </section>
     </main>
