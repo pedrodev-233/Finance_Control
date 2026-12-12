@@ -31,6 +31,11 @@ def authentication(request):
             login(request, user)
             return redirect('dashboard')
 
+        return render(request, 'core/authentication.html', {
+            'login_error': 'Usuário ou senha inválidos.',
+            'username': nome,
+        })
+
     return render(request, 'core/authentication.html')
 
 def register(request):

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#090b0a">
-    <meta name="description" content="Acompanhe suas finanças no LifeHub.">
+    <meta name="description" content="Organize seu dia, seus hábitos, suas metas e suas finanças no LifeHub.">
     <title>Painel — LifeHub</title>
     <link rel="stylesheet" href="{% static 'css/landing.css' %}">
     <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
@@ -27,23 +27,27 @@
                 <span>Life<span class="brand-light">Hub</span></span>
             </a>
 
-            <div class="sidebar-section-label">MENU PRINCIPAL</div>
+            <div class="sidebar-section-label">MINHA ORGANIZAÇÃO</div>
             <nav class="dashboard-nav" aria-label="Navegação do painel">
                 <a class="dashboard-nav-link is-active" href="#overview" aria-current="page">
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
-                    <span>Visão geral</span>
+                    <span>Meu dia</span>
+                </a>
+                <a class="dashboard-nav-link" href="#daily-habits">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/><circle cx="12" cy="12" r="9"/></svg>
+                    <span>Hábitos</span>
                 </a>
                 <a class="dashboard-nav-link" href="#savings-actions">
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg>
-                    <span>Economias</span>
+                    <span>Finanças</span>
                 </a>
                 <a class="dashboard-nav-link" href="#goals">
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>
-                    <span>Metas financeiras</span>
+                    <span>Metas</span>
                 </a>
                 <a class="dashboard-nav-link" href="#reports">
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5V12m5 7.5V5m5 14.5v-10m5 10V8"/></svg>
-                    <span>Moedas</span>
+                    <span>Mercado</span>
                 </a>
             </nav>
 
@@ -66,7 +70,7 @@
         <main class="dashboard-main" id="overview">
             <header class="dashboard-topbar">
                 <div class="topbar-context">
-                    <span class="topbar-label">SEU ESPAÇO FINANCEIRO</span>
+                    <span class="topbar-label">CENTRO DE ORGANIZAÇÃO</span>
                     <span class="topbar-divider" aria-hidden="true">/</span>
                     <span class="topbar-current">Visão geral</span>
                 </div>
@@ -76,11 +80,11 @@
             <div class="dashboard-content">
                 <section class="welcome-row" aria-labelledby="welcome-title">
                     <div>
-                        <span class="eyebrow dashboard-eyebrow"><span class="status-dot"></span> SEU DINHEIRO, COM MAIS CLAREZA</span>
+                        <span class="eyebrow dashboard-eyebrow"><span class="status-dot"></span> SUA ROTINA E SUAS FINANÇAS EM SINTONIA</span>
                         <h1 id="welcome-title">Olá, {{ request.user.first_name|default:request.user.username }}<span class="welcome-period">.</span></h1>
-                        <p>Acompanhe sua vida financeira em um só lugar.</p>
+                        <p>Planeje o dia, proteja seu foco e avance com intenção.</p>
                     </div>
-                    <a class="dashboard-action-link" href="#savings-actions"><span aria-hidden="true">＋</span> Adicionar dinheiro</a>
+                    <a class="dashboard-action-link" href="#daily-habits"><span aria-hidden="true">＋</span> Organizar meu dia</a>
                 </section>
 
                 {% if messages %}
@@ -93,7 +97,7 @@
                     <div class="balance-overview-copy">
                         <span class="card-overline"><span class="overview-indicator"></span> SALDO TOTAL</span>
                         <p class="balance-value" id="balance-total">R$ —</p>
-                        <p class="balance-caption">Total das suas economias guardadas, descontadas as retiradas.</p>
+                        <p class="balance-caption">Use este saldo como base para decidir onde investir seu tempo e seu dinheiro.</p>
                     </div>
                     <div class="balance-decoration" aria-hidden="true">
                         <span class="balance-decoration-ring ring-one"></span>
@@ -101,6 +105,49 @@
                         <span class="balance-decoration-mark">FC</span>
                     </div>
                     <span class="balance-card-label">VISÃO CONSOLIDADA</span>
+                </section>
+
+                <section class="today-grid" aria-label="Organização do dia">
+                    <article class="panel focus-panel" id="daily-habits">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">FOCO DE HOJE</span>
+                                <h2 id="today-date">Minha prioridade</h2>
+                            </div>
+                            <span class="today-progress" id="today-progress">0% concluído</span>
+                        </div>
+                        <div class="habit-list" id="habit-list">
+                            <label class="habit-item">
+                                <input type="checkbox" data-habit="prioridade">
+                                <span class="habit-check" aria-hidden="true"></span>
+                                <span class="habit-copy"><strong>Avançar na prioridade principal</strong><small>Dedique 30 minutos sem interrupções</small></span>
+                            </label>
+                            <label class="habit-item">
+                                <input type="checkbox" data-habit="revisao">
+                                <span class="habit-check" aria-hidden="true"></span>
+                                <span class="habit-copy"><strong>Revisar minhas metas</strong><small>Escolha o próximo passo mais importante</small></span>
+                            </label>
+                            <label class="habit-item">
+                                <input type="checkbox" data-habit="dinheiro">
+                                <span class="habit-check" aria-hidden="true"></span>
+                                <span class="habit-copy"><strong>Registrar decisões financeiras</strong><small>Mantenha entradas e saídas atualizadas</small></span>
+                            </label>
+                        </div>
+                    </article>
+                    <article class="panel intention-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">INTENÇÃO DO DIA</span>
+                                <h2>Escolha o que importa</h2>
+                            </div>
+                            <span class="goal-sparkle" aria-hidden="true">✦</span>
+                        </div>
+                        <textarea id="daily-intention" class="intention-input" maxlength="180" placeholder="Hoje vou focar em..." aria-label="Intenção do dia"></textarea>
+                        <div class="intention-footer">
+                            <span id="intention-count">0 / 180</span>
+                            <button id="save-intention" class="dashboard-submit intention-button" type="button">Salvar intenção</button>
+                        </div>
+                    </article>
                 </section>
 
                 <section class="panel savings-actions-panel" id="savings-actions" aria-labelledby="savings-actions-title">

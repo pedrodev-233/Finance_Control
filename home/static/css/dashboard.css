@@ -307,6 +307,125 @@
     line-height: 1;
 }
 
+.today-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr);
+    gap: 14px;
+    margin-top: 15px;
+}
+
+.today-progress {
+    padding: 6px 9px;
+    border: 1px solid rgba(163, 255, 107, .14);
+    border-radius: 999px;
+    color: #b7e99a;
+    font-size: 9px;
+}
+
+.habit-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.habit-item {
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    gap: 11px;
+    padding: 8px 10px;
+    border: 1px solid rgba(235, 246, 238, .065);
+    border-radius: 7px;
+    background: rgba(5, 8, 6, .22);
+    cursor: pointer;
+}
+
+.habit-item input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.habit-check {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgba(163, 255, 107, .22);
+    border-radius: 50%;
+}
+
+.habit-item input:checked + .habit-check {
+    border-color: var(--green);
+    background: var(--green);
+}
+
+.habit-item input:checked + .habit-check::after {
+    color: #10200f;
+    content: "✓";
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.habit-copy {
+    display: grid;
+    gap: 3px;
+}
+
+.habit-copy strong {
+    color: #dce5dd;
+    font-size: 11px;
+}
+
+.habit-copy small {
+    color: #7f8b82;
+    font-size: 9px;
+}
+
+.habit-item:has(input:checked) .habit-copy strong {
+    color: #91a096;
+    text-decoration: line-through;
+}
+
+.intention-input {
+    width: 100%;
+    min-height: 118px;
+    margin-top: 15px;
+    resize: vertical;
+    border: 1px solid rgba(235, 246, 238, .08);
+    border-radius: 7px;
+    outline: none;
+    background: rgba(5, 8, 6, .28);
+    color: #dfe7e0;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 12px;
+}
+
+.intention-input:focus {
+    border-color: rgba(163, 255, 107, .32);
+}
+
+.intention-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.intention-footer > span {
+    color: #758178;
+    font-size: 9px;
+}
+
+.intention-button {
+    min-height: 34px;
+    padding: 0 11px;
+}
+
 .balance-overview {
     position: relative;
     display: flex;
@@ -1144,6 +1263,10 @@
 
     .dashboard-content {
         padding: 32px 24px 23px;
+    }
+
+    .today-grid {
+        grid-template-columns: 1fr;
     }
 }
 
