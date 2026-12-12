@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#090b0a">
-    <meta name="description" content="Painel administrativo do Finance Control.">
-    <title>Painel administrativo — Finance Control</title>
+    <meta name="description" content="Painel administrativo do LifeHub.">
+    <title>Painel administrativo — LifeHub</title>
     <link rel="stylesheet" href="{% static 'css/landing.css' %}">
     <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
     <link rel="stylesheet" href="{% static 'css/superuser.css' %}">
@@ -19,14 +19,14 @@
 <body class="dashboard-page superuser-page">
     <div class="dashboard-shell">
         <aside class="dashboard-sidebar" aria-label="Menu administrativo">
-            <a class="brand dashboard-brand" href="{% url 'index' %}" aria-label="Finance Control, início">
+            <a class="brand dashboard-brand" href="{% url 'index' %}" aria-label="LifeHub, início">
                 <span class="brand-mark" aria-hidden="true">
                     <svg viewBox="0 0 32 32" fill="none">
                         <path d="M5 22.5 12.1 15l4.8 4.7L27 8.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M20.5 8.5H27v6.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </span>
-                <span>finance<span class="brand-light">control</span></span>
+                <span>Life<span class="brand-light">Hub</span></span>
             </a>
 
             <div class="sidebar-section-label">ADMINISTRAÇÃO</div>
@@ -77,7 +77,7 @@
                     <div>
                         <span class="eyebrow dashboard-eyebrow"><span class="status-dot"></span> VISÃO GERAL DA PLATAFORMA</span>
                         <h1 id="admin-title">Painel administrativo<span class="welcome-period">.</span></h1>
-                        <p>Contas, economias e metas cadastradas no Finance Control.</p>
+                        <p>Contas, economias e metas cadastradas no LifeHub.</p>
                     </div>
                     <a class="dashboard-action-link" href="#accounts"><span aria-hidden="true">↓</span> Gerenciar contas</a>
                 </section>
@@ -203,7 +203,7 @@
 
                 <footer class="dashboard-footer">
                     <span><span class="footer-status-dot"></span> Área protegida para administração</span>
-                    <span>Finance Control <span aria-hidden="true">·</span> <a href="{% url 'index' %}">Voltar ao site</a></span>
+                    <span>LifeHub <span aria-hidden="true">·</span> <a href="{% url 'index' %}">Voltar ao site</a></span>
                 </footer>
             </div>
         </main>

@@ -52,8 +52,7 @@ def dashboard(request):
     savings = list(Mysavings.objects.filter(owner=request.user).values('value', 'kind'))
     goals = list(
         FinancialGoal.objects.filter(owner=request.user)
-        .values('title', 'target_amount', 'saved_amount', 'deadline')
-    )
+        .values('title', 'target_amount', 'saved_amount', 'deadline'))
     values = ['BRL=X', 'EURBRL=X', 'BTC-BRL']
     
     dados = yf.download(values, period='1d', interval='1d')
@@ -76,14 +75,12 @@ def superuser_dashboard(request):
     if not request.user.is_superuser:
         return redirect('dashboard')
 
-    admin_data = {
+    admin_data = { 
         'current_user_id': request.user.pk,
-        'users': list(
-            User.objects.order_by('-date_joined')
-            .values('id', 'username', 'email', 'date_joined', 'is_active', 'is_superuser')
-        ),
+        'users': list(User.objects.order_by('-date_joined').values('id', 'username', 'email', 'date_joined', 'is_active', 'is_superuser')),
         'savings': list(Mysavings.objects.values('kind', 'value')), 'goals': list(FinancialGoal.objects.values('target_amount', 'saved_amount'))
         }
+
     return render(request, 'core/superuser_dashboard.html', {
         'admin_data': admin_data,
         'csrf_token': get_token(request),
@@ -96,7 +93,7 @@ def delete_user(request):
     if not request.user.is_superuser:
         return redirect('dashboard')
 
-    user_id = request.POST.get('user_id', '')
+    user_id = request.POST.get('user_id')
     if not user_id.isdecimal():
         messages.error(request, 'Selecione uma conta válida para excluir.')
         return redirect('superuser_dashboard')
@@ -118,15 +115,14 @@ def set_user_active_status(request):
     if not request.user.is_superuser:
         return redirect('dashboard')
 
-    user_id = request.POST.get('user_id', '')
-    active_value = request.POST.get('is_active', '')
+    user_id = request.POST.get('user_id')
+    active_value = request.POST.get('is_active')
     if not user_id.isdecimal() or active_value not in ('0', '1'):
         messages.error(request, 'Selecione uma conta e um status válidos.')
         return redirect('superuser_dashboard')
 
     user = get_object_or_404(User, pk=int(user_id))
     if user.pk == request.user.pk:
-        messages.error(request, 'Você não pode bloquear sua própria conta por este painel.')
         return redirect('superuser_dashboard')
 
     user.is_active = active_value == '1'
@@ -150,20 +146,14 @@ def update_savings(request):
         with transaction.atomic():
             User.objects.select_for_update().get(pk=request.user.pk)
             totals = Mysavings.objects.filter(owner=request.user).aggregate(
-                deposits=Sum(
-                    'value',
-                    filter=Q(kind=Mysavings.DEPOSIT),
-                    default=Decimal('0.00'),
-                ),
-                withdrawals=Sum(
-                    'value',
-                    filter=Q(kind=Mysavings.WITHDRAWAL),
-                    default=Decimal('0.00'),
-                ),
-            )
+                deposits=Sum('value', filter=Q(kind=Mysavings.DEPOSIT), default=Decimal('0.00')),
+                withdrawals=Sum('value', filter=Q(kind=Mysavings.WITHDRAWAL), default=Decimal('0.00')))
+
+            
             if totals['deposits'] - totals['withdrawals'] < amount:
                 messages.error(request, 'A retirada não pode ser maior que suas economias disponíveis.')
                 return redirect('dashboard')
+            
             Mysavings.objects.create(owner=request.user, kind=kind, value=amount)
     else:
         Mysavings.objects.create(owner=request.user, kind=kind, value=amount)
