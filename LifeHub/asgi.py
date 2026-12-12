@@ -1,5 +1,5 @@
 """
-ASGI config for Finance_Control project.
+ASGI config for LifeHub project.
 
 It exposes the ASGI callable as a module-level variable named ``application``.
 
@@ -11,6 +11,6 @@ import os
 
 from django.core.asgi import get_asgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'Finance_Control.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'LifeHub.settings')
 
 application = get_asgi_application()
